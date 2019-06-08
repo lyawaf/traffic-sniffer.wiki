@@ -1,22 +1,29 @@
-Get two test streams
+## Получить две тестовые сессии:
 ```
 curl -X POST http:/localhost:9999
 ```
 
-Get labels
+# Метки:
+Метки имеют поля:
+1. `name` (тип `string`) -  название метки
+2. `сolor` (тип `string` вида `#ffffff`) - цвет метки
+3. `type` (тип `string` имеют вид "in"/"out") - это поле означает к каким пакетам ее применять: входящим или выходящим. То есть например искать флаги только вы выходящих пакетах. Это применимо к случаю когда у нас воруют флаги.
+4. `regexp` (тип `string`) - паттер поиска.
+
+## Получить список меток:
 
 ```
 curl http:/localhost:9999/getLabels
 ```
 
-addLabel
+## Добавить метку:
 ```
-curl --header "Content-Type: application/json"   --request POST   --data '{"name":"new label test1", "color": "#000000", "type":"in", "regexp": "new_regexp"}' http://localhost:9999/addLabel
+curl --header "Content-Type: application/json"   --request POST   --data '{"name":"new label test1", "color": "#000000", "type":"in", "regexp": "bmV3X3JlZ2V4cA=="}' http://localhost:9999/addLabel
 ```
 
+Возвращаемые значения:
+`SUCCESS` - при успешном добавлении метки
+`ERROR: Failed to decode regexp base64` - ошибка декодирования патерна из base64
+`ERROR: Failed to compile regexp` - ошибка в паттерне
+`ERROR: Unknown label type` - возникает, когда тип не соответствует строкам "in"/"out"
 
-```
-curl --header "Content-Type: application/json"   --request POST   --data '{"name":"new label test1", "color": "#000000", "type":"asdf", "regexp": "new_regexp"}' http://localhost:9999/addLabel
-ERROR: Unknown label type
-curl --header "Content-Type: application/json"   --request POST   --data '{"name":"new label test1", "color": "#000000", "type":"in", "regexp": "new_regexp^^^^^^^^SADGF["}' http://localhost:9999/addLabel
-```
