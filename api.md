@@ -1,6 +1,15 @@
 ## Получить две тестовые сессии:
+
+Передавать timestamp из свежайшей сессии в параметрах.
 ```
-curl -X POST http:/localhost:9999
+curl --header "Content-Type: application/json"   --request POST   --data '{"lastUpdate": 1560274578076}' http://localhost:9999
+```
+
+Возвращаемое значение:
+Все сессии, которые свежее timestamp.
+Чтобы получить все сессии:
+```
+curl --header "Content-Type: application/json"   --request POST   --data '{"lastUpdate": 0}' http://localhost:9999
 ```
 
 # Метки:
