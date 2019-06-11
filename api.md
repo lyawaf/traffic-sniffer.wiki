@@ -6,7 +6,8 @@ curl --header "Content-Type: application/json"   --request POST   --data '{"last
 ```
 
 Возвращаемое значение:
-Все сессии, которые свежее timestamp.
+
+все сессии, которые свежее timestamp.
 Чтобы получить все сессии:
 ```
 curl --header "Content-Type: application/json"   --request POST   --data '{"lastUpdate": 0}' http://localhost:9999
